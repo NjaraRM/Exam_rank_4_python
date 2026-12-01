@@ -18,7 +18,7 @@ FUNCTION SIGNATURE
 def palindrome_partitioner(s: str) -> int:
 
 EXAMPLES
-print(palindrome_partitioner("aab"))  # Expected: 1
+print(palindrome_partitioner("abb"))  # Expected: 1
 
 print(palindrome_partitioner("aba"))  # Expected: 0
 
