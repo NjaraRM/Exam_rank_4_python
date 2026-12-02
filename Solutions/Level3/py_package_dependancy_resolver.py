@@ -7,7 +7,7 @@
 #   By: lramaros <lramaros@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/01 07:27:04 by lramaros            #+#    #+#            #
-#   Updated: 2026/12/01 08:11:36 by lramaros           ###   ########.fr      #
+#   Updated: 2026/12/02 08:56:01 by lramaros           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -34,19 +34,26 @@ def get_adj_dict(packages: dict[str, list[str]]) -> dict[str, list[str]]:
     return res
 
 
-def get_in_deg_dict(packages: dict[str, list[str]]) -> dict[str, int]:
+def get_in_deg_dict(
+    packages: dict[str, list[str]]
+) -> tuple[dict[str, list[str]], dict[str, int]]:
+    tmp: dict[str, list[str]] = {key: value for key, value in packages.items()}
     res: dict[str, int] = {}
     for key, value in packages.items():
+        for dep in value:
+            if dep not in tmp:
+                index = tmp[key].index(dep)
+                tmp[key].pop(index)
         if key not in res:
-            res[key] = len(value)
-    return res
+            res[key] = len(tmp[key])
+    return (tmp, res)
 
 
 def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:
     if not packages:
         return []
-    in_deg: dict[str, int] = get_in_deg_dict(packages)
-    adj_dict: list[str, list[str]] = get_adj_dict(packages)
+    clean_packages, in_deg = get_in_deg_dict(packages)
+    adj_dict: list[str, list[str]] = get_adj_dict(clean_packages)
     packages_nb: int = len(in_deg)
     heap_q: list[str] = []
     res: list[str] = []
@@ -63,8 +70,9 @@ def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:
             for node in neighbors:
                 if node in in_deg:
                     in_deg[node] -= 1
-                    if in_deg[node] == 0:
+                    if in_deg[node] <= 0:
                         heap_q.append(node)
+                        in_deg.pop(node, None)
     if len(res) == packages_nb:
         return res
     return []

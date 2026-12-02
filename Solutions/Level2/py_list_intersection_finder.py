@@ -7,15 +7,39 @@
 #   By: lramaros <lramaros@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/30 18:41:22 by lramaros            #+#    #+#            #
-#   Updated: 2026/11/30 19:02:23 by lramaros           ###   ########.fr      #
+#   Updated: 2026/12/02 08:04:30 by lramaros           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
+
+
+def find_min_index(table: list[int]) -> int:
+    index: int = 0
+    for i in range(len(table)):
+        if table[i] < table[index]:
+            index = i
+    return index
+
+
+def sort_list(table: list[int]) -> list[int]:
+    if len(table) == 0:
+        return []
+    if len(table) == 1:
+        return table
+    res: list[int] = []
+    index: int = -1
+    element: int = 0
+    while (len(table) > 0):
+        index = find_min_index(table)
+        element = table.pop(index)
+        if element not in res:
+            res.append(element)
+    return res
 
 
 def find_min_list_index(lists: list[list[int]]) -> int:
     length: int = len(lists)
     if length == 0:
-        return []
+        return (-1)
     i = 1
     res = 0
     while (i < length):
@@ -53,7 +77,7 @@ def list_intersection_finder(lists: list[list[int]]) -> list[int]:
             index = find_element_index(inter[i], res)
             if index >= 0:
                 res.pop(index)
-    return res
+    return (sort_list(res))
 
 
 if __name__ == "__main__":
