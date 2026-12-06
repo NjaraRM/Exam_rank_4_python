@@ -7,73 +7,66 @@
 #   By: lramaros <lramaros@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/01 07:27:04 by lramaros            #+#    #+#            #
-#   Updated: 2026/12/02 08:56:01 by lramaros           ###   ########.fr      #
+#   Updated: 2026/12/06 17:36:02 by lramaros           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
-def get_min_element(lists: list[str]) -> str:
-    if len(lists) == 1:
-        return lists.pop(0)
-    res: int = 0
-    i: int = 0
-    while (i < len(lists)):
-        if lists[i].lower() < lists[res].lower():
-            res = i
-        i += 1
-    return lists.pop(res)
+def get_in_deg(
+    packages: dict[str, list[str]]
+) -> tuple[dict[str, list[str]], dict[str, int]]:
+    cleaned_packages = {key: value for key, value in packages.items()}
+    in_dict = {}
+    for key, value in packages.items():
+        for package in value:
+            if package not in cleaned_packages:
+                index = cleaned_packages[key].index(package)
+                cleaned_packages[key].pop(index)
+        in_dict[key] = len(cleaned_packages[key])
+    return (cleaned_packages, in_dict)
 
 
 def get_adj_dict(packages: dict[str, list[str]]) -> dict[str, list[str]]:
-    res: dict[str, list[str]] = {}
+    res = {}
     for key, value in packages.items():
-        for dep in value:
-            if dep not in res:
-                res[dep] = [key]
+        for package in value:
+            if package not in res:
+                res[package] = [key]
             else:
-                res[dep].append(key)
+                res[package].append(key)
     return res
 
 
-def get_in_deg_dict(
-    packages: dict[str, list[str]]
-) -> tuple[dict[str, list[str]], dict[str, int]]:
-    tmp: dict[str, list[str]] = {key: value for key, value in packages.items()}
-    res: dict[str, int] = {}
-    for key, value in packages.items():
-        for dep in value:
-            if dep not in tmp:
-                index = tmp[key].index(dep)
-                tmp[key].pop(index)
-        if key not in res:
-            res[key] = len(tmp[key])
-    return (tmp, res)
+def get_min_in_heap(heap_q: list[str]) -> str:
+    index = 0
+    for i in range(len(heap_q)):
+        if heap_q[i].lower() < heap_q[index].lower():
+            index = i
+    return heap_q.pop(index)
 
 
 def package_dependency_resolver(packages: dict[str, list[str]]) -> list[str]:
-    if not packages:
+    if len(packages) == 0:
         return []
-    clean_packages, in_deg = get_in_deg_dict(packages)
-    adj_dict: list[str, list[str]] = get_adj_dict(clean_packages)
-    packages_nb: int = len(in_deg)
-    heap_q: list[str] = []
-    res: list[str] = []
+    cleaned_packages, in_deg = get_in_deg(packages)
+    adj_dict = get_adj_dict(cleaned_packages)
+    length = len(in_deg)
+    heap_q = []
     for key, value in in_deg.items():
         if value == 0:
             heap_q.append(key)
+    res = []
     while (len(heap_q) > 0):
-        lawyer: list[str] = heap_q[:]
+        lawyer = heap_q
         heap_q = []
         while (len(lawyer) > 0):
-            next_package: str = get_min_element(lawyer)
+            next_package = get_min_in_heap(lawyer)
             res.append(next_package)
-            neighbors: list[str] = adj_dict.get(next_package, [])
-            for node in neighbors:
-                if node in in_deg:
-                    in_deg[node] -= 1
-                    if in_deg[node] <= 0:
-                        heap_q.append(node)
-                        in_deg.pop(node, None)
-    if len(res) == packages_nb:
+            neighbours = adj_dict.get(next_package, [])
+            for node in neighbours:
+                in_deg[node] -= 1
+                if in_deg[node] <= 0:
+                    heap_q.append(node)
+    if len(res) == length:
         return res
     return []
 

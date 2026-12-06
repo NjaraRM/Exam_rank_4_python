@@ -7,42 +7,35 @@
 #   By: lramaros <lramaros@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/30 19:03:29 by lramaros            #+#    #+#            #
-#   Updated: 2026/11/30 19:28:56 by lramaros           ###   ########.fr      #
+#   Updated: 2026/12/06 17:21:44 by lramaros           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 
-def find_list_min_index(lists: list[list[int]]) -> int:
-    length: int = len(lists)
-    res: int = -1
-    for i in range(length):
-        if len(lists[i]) != 0:
-            res = i
-            break
-    if res < 0:
-        return res
-    for i in range(length):
-        if len(lists[i]) == 0:
-            continue
-        if lists[i][0] < lists[res][0]:
-            res = i
+def get_next_element(lists: list[list[int]]) -> int:
+    index = 0
+    for i in range(len(lists)):
+        if lists[i][0] < lists[index][0]:
+            index = i
+    res = lists[index].pop(0)
+    if len(lists[index]) == 0:
+        lists.pop(index)
     return res
 
 
 def merge_sorted_lists(lists: list[list[int]]) -> list[int]:
     if len(lists) == 0:
         return []
-    if len(lists) == 1:
-        return lists[0][:]
-    tmp: list[list[int]] = lists[:]
-    res: list[int] = []
-    while (len(tmp) > 0):
-        index = find_list_min_index(tmp)
-        if index < 0:
-            break
-        res.append(tmp[index].pop(0))
-        if len(tmp[index]) == 0:
+    tmp = lists[:]
+    for lst in lists:
+        if len(lst) == 0:
+            index = tmp.index(lst)
             tmp.pop(index)
+    if len(tmp) == 0:
+        return []
+    res = []
+    while (len(tmp) > 0):
+        res.append(get_next_element(tmp))
     return res
 
 

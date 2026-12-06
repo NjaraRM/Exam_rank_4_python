@@ -7,17 +7,17 @@
 #   By: lramaros <lramaros@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/01 08:13:26 by lramaros            #+#    #+#            #
-#   Updated: 2026/12/01 08:38:23 by lramaros           ###   ########.fr      #
+#   Updated: 2026/12/06 17:50:31 by lramaros           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 
-def get_all_sliding_window(nums: list[int], k: int) -> list[list[int]]:
-    limit: int = len(nums) - k
+def get_all_sliding_window(nums: list[int], length: int) -> list[list[int]]:
+    limit: int = len(nums) - length
     i = 0
     res = []
     while (i <= limit):
-        tmp = nums[i: i + k]
+        tmp = nums[i: i + length]
         res.append(tmp)
         i += 1
     return res
@@ -27,8 +27,8 @@ def sliding_window_maximum(nums: list[int], k: int) -> list[int]:
     if (len(nums) == 0) or (k <= 0) or (k > len(nums)):
         return []
     res = []
-    sld = get_all_sliding_window(nums, k)
-    for table in sld:
+    slds = get_all_sliding_window(nums, k)
+    for table in slds:
         res.append(max(table))
     return res
 

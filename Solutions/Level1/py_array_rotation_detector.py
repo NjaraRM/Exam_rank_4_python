@@ -7,19 +7,15 @@
 #   By: lramaros <lramaros@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/30 17:34:48 by lramaros            #+#    #+#            #
-#   Updated: 2026/11/30 17:45:55 by lramaros           ###   ########.fr      #
+#   Updated: 2026/12/06 17:05:25 by lramaros           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
 
 def rotate_array(table: list) -> list:
-    length: int = len(table)
-    if length == 0:
-        return []
-    if length == 1:
-        return table
-    res: list = table[-1:] + table[0:length - 1]
-    return res
+    if len(table) == 1:
+        return table[:]
+    return (table[-1:] + table[:-1])
 
 
 def array_rotation_detector(arr1: list, arr2: list) -> bool:
