@@ -7,7 +7,7 @@
 #   By: lramaros <lramaros@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/30 18:41:22 by lramaros            #+#    #+#            #
-#   Updated: 2026/12/06 17:17:58 by lramaros           ###   ########.fr      #
+#   Updated: 2026/12/07 06:55:46 by lramaros           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -42,13 +42,6 @@ def is_in_all_lists(element: int, lists: list[list[int]]) -> bool:
         if element not in lst:
             return False
     return True
-
-
-def find_element_index(element: int, table: list[int]) -> int:
-    for i in range(len(table)):
-        if table[i] == element:
-            return i
-    return (-1)
 
 
 def list_intersection_finder(lists: list[list[int]]) -> list[int]:
